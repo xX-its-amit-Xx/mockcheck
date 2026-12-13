@@ -17,7 +17,7 @@ def bars(rows):
 
 def page(title, nav, body, snap=True):
     links = "".join(f'<a href="{h}"{" class=on" if h == nav else ""}>{t}</a>' for h, t in
-                    [("pitch.html", "pitch"), ("present.html", "one-slider"), ("deck.html", "deck"), ("index.html", "dashboard")])
+                    [("pitch.html", "pitch"), ("present.html", "one-slider"), ("deck.html", "deck"), ("changelog.html", "changelog"), ("index.html", "dashboard")])
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><link rel="stylesheet" href="kit.css"></head><body class="{'snap' if snap else ''}">
 <nav class="top">{links}</nav>{body}
@@ -110,3 +110,12 @@ slides = "".join(f'<span id="s{i+1}"></span>' + S(R(inner), anchor, i + 1) for i
 open(os.path.join(ROOT, "docs/deck.html"), "w", encoding="utf-8", newline="\n").write(
     page("mockcheck story deck", "deck.html", slides))
 print("built", len(d), "deck slides")
+
+import re as _re
+items = []
+for line in open(os.path.join(ROOT, "CHANGELOG.md"), encoding="utf-8"):
+    line = line.rstrip()
+    if line.startswith("## "): items.append(f"<h2>{html.escape(line[3:])}</h2>")
+    elif line.startswith("- "): items.append(f'<p class="sub" style="text-align:left">{html.escape(line[2:])}</p>')
+cl = '<section class="slide"><div class="in"><h1>Changelog</h1>' + "".join(items) + "</div></section>"
+open(os.path.join(ROOT, "docs/changelog.html"), "w", encoding="utf-8", newline="\n").write(page("mockcheck changelog", "changelog.html", cl, snap=False))
