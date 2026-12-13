@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mockcheck one-slider</title><link rel="stylesheet" href="kit.css"></head><body class="">
+<nav class="top"><a href="pitch.html">pitch</a><a href="present.html" class=on>one-slider</a><a href="deck.html">deck</a><a href="index.html">dashboard</a></nav><section class="slide" style="min-height:auto"><div class="in" data-view>
+<div class="reveal"><div class="slabs"><i></i><i></i><i></i><i></i></div></div>
+<div class="reveal"><h1>Does your model know, or does it remember?</h1></div>
+<div class="reveal"><p class="sub">A language model says "swine, North America". A word-count baseline says the same. Which one do you trust?</p></div>
+</div></section>
+<section class="slide" style="min-height:auto"><div class="in" data-view>
+<div class="reveal"><h2>The problem</h2></div>
+<div class="reveal"><div class="big">18 / 72</div></div>
+<div class="reveal"><p class="sub">Agent runs that got the answer right in our first round, identical failures across models: the gold answer itself contradicted the prompt. Evaluations fail quietly.</p></div>
+</div></section>
+<section class="slide" style="min-height:auto"><div class="in" data-view>
+<div class="reveal"><h2>What we built</h2></div>
+<div class="reveal"><div class="row"><div class="card"><div class="n">3,177</div><p>influenza A, rabies, rotavirus A sequences with host and region</p></div><div class="card"><div class="n">1,648</div><p>with both labels backed by a second, independent field</p></div><div class="card"><div class="n">4</div><p>distance tiers: seen, near, mid, far from training</p></div></div></div>
+</div></section>
+<section class="slide" style="min-height:auto"><div class="in" data-view>
+<div class="reveal"><h2>Accuracy melts with distance</h2></div>
+<div class="reveal"><div class="bars"><div class="bar gd"><span>seen</span><span class="t"><i style="--w:86%"></i></span><b>0.86</b></div><div class="bar "><span>near</span><span class="t"><i style="--w:63%"></i></span><b>0.63</b></div><div class="bar "><span>mid</span><span class="t"><i style="--w:58%"></i></span><b>0.58</b></div><div class="bar lo"><span>far</span><span class="t"><i style="--w:31%"></i></span><b>0.31</b></div></div></div>
+<div class="reveal"><p class="sub">Nearest-neighbour utility by distance tier. The fine-tuned model degrades more gently: 0.55 far.</p></div>
+</div></section>
+<section class="slide" style="min-height:auto"><div class="in" data-view>
+<div class="reveal"><h2>Break it on purpose</h2></div>
+<div class="reveal"><div class="bars"><div class="bar gd"><span>clean</span><span class="t"><i style="--w:91%"></i></span><b>0.91</b></div><div class="bar "><span>5% mutated</span><span class="t"><i style="--w:84%"></i></span><b>0.84</b></div><div class="bar "><span>20% mutated</span><span class="t"><i style="--w:60%"></i></span><b>0.60</b></div><div class="bar "><span>half truncated</span><span class="t"><i style="--w:68%"></i></span><b>0.68</b></div><div class="bar lo"><span>shuffled</span><span class="t"><i style="--w:37%"></i></span><b>0.37</b></div></div></div>
+<div class="reveal"><p class="sub">Host accuracy of the fine-tuned model under perturbation. Shuffled-label control: 0.19.</p></div>
+</div></section>
+<section class="slide" style="min-height:auto"><div class="in" data-view>
+<div class="reveal"><h2>Contributions</h2></div>
+<div class="reveal"><div class="row"><span class="chip">label evidence tiers</span><span class="chip">distance-tier scoring</span><span class="chip">eval-tied loss</span><span class="chip">shortcut baselines</span><span class="chip">agent trace harness</span></div></div>
+<div class="reveal"><p class="sub">Region from one protein: about 0 for every method. Host is learnable. We say so.</p></div>
+</div></section>
+<section class="slide" style="min-height:auto"><div class="in" data-view>
+<div class="reveal"><h2>The ask</h2></div>
+<div class="reveal"><p class="sub">Bring a model and a holdout you trust. We score it the same way.</p></div>
+<div class="reveal"><p><a href="https://mockcheck.pages.dev">mockcheck.pages.dev</a></p></div>
+</div></section>
+<div class="foot">mockcheck · updated 2026-12-13 · <a href="https://mockcheck.pages.dev" style="pointer-events:auto">mockcheck.pages.dev</a></div>
+<script src="kit.js"></script></body></html>
