@@ -14,3 +14,8 @@ logs/
 /STATE.md
 /BRAIN.md
 /BRAIN-public.md
+*.pem
+*.key
+*.pub
+credentials*
+.claude/settings.local.json
